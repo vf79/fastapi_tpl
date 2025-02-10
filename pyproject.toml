@@ -1,0 +1,92 @@
+[build-system]
+requires = ["setuptools>=61.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "python_project_tpl"
+version = "0.1.0"
+description = "Estrutura básica para projetos em python"
+authors = [{ name = "Valmir França", email = "projetos@vf79.com.br" }]
+readme = "README.md"
+requires-python = ">=3.11"
+keywords = ["api", "example", "fastapi", "sqlmodel", "template"]
+license = { file = "LICENSE.txt" }
+classifiers = [
+    "Development Status :: 2 - Pre-Alpha",
+    "License :: OSI Approved :: MIT License",
+    "Programming Language :: Python",
+    "Programming Language :: Python :: 3.11",
+    "Natural Language :: Portuguese (Brazilian)",
+    "Operating System :: OS Independent",
+]
+
+dependencies = ["dynaconf", "fastapi", "httpx", "sqlmodel", "uvicorn"]
+
+[project.optional-dependencies]
+dev = ["ipdb", "ipython"]
+docs = ["mkdocs", "mkdocs-material", "mkdocs-coverage"]
+test = [
+    "coverage",
+    "pytest",
+    "pytest-asyncio",
+    "pytest-cov",
+    "pytest-mock",
+    "pytest-xdist",
+]
+lint = ["flake8", "flake8-docstrings", "flake8-pyproject", "black", "isort"]
+
+[project.scripts]
+start-app = "permissoes.main:main"
+
+[tool.black]
+line-length = 79
+target-version = ["py311"]
+extend-exclude = '''/(
+    \.eggs
+    | \.git
+    | \.venv
+    | venv
+    | _build
+    | build
+    | dist
+    | migrations)/'''
+
+[tool.coverage.run]
+
+omit = [
+    # omit anything in a .local directory anywhere
+    # "*/.local/*",
+    # omit everything in /usr
+    # "/usr/*",
+    # omit this single file
+    # "utils/tirefire.py",
+]
+
+[tool.flake8]
+max-line-length = 79
+max-complexity = 10
+exclude = [".venv"]
+
+[tool.isort]
+profile = "black"
+py_version = 311
+
+[tool.pytest.ini_options]
+minversion = "6.0"
+addopts = "-ra -q"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+testpaths = ["tests"]
+#filterwarnings = [
+#    "error",
+#    "ignore::UserWarning",
+#    # note the use of single quote below to denote "raw" strings in TOML
+#    'ignore:function ham\(\) is deprecated:DeprecationWarning',
+#]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[project.urls]
+homepage = "https://vf79.com.br/projetos/py_project_tpl"
+repository = "https://github.com/vf79/py_project_tpl"

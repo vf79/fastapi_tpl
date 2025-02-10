@@ -1,0 +1,20 @@
+services:
+  postgressrv:
+    image: postgres:latest
+    ports:
+      - "5432:5432"
+    environment:
+      - "POSTGRES_USER=csgd"
+      - "POSTGRES_PASSWORD=ufpr314253"
+    volumes:
+      - pgsqldb:/var/lib/postgresql/data
+    networks:
+      - db-net
+    restart: always
+
+volumes:
+  pgsqldb:
+
+networks:
+  db-net:
+    external: true

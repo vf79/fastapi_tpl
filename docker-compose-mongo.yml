@@ -1,0 +1,21 @@
+services:
+  mongodb:
+    image: mongo:noble
+    restart: always
+    ports:
+      - "27017:27017"
+    environment:
+      MONGO_INITDB_ROOT_USERNAME: csgd
+      MONGO_INITDB_ROOT_PASSWORD: ufpr314253
+    volumes:
+      - mongodb:/data/db
+    networks:
+      - db-net
+
+
+volumes:
+  mongodb:
+
+networks:
+  db-net:
+    external: true
