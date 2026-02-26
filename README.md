@@ -46,19 +46,16 @@ Em desenvolvimento
 ### Pre-requisitos
 
 Antes de começar, você vai precisar ter instalado em sua máquina as seguintes ferramentas:
-[Git](https://git-scm.com), [Python](https://python.org).  
+[Git](https://git-scm.com), [Python](https://python.org), [Taskfile](https://taskfile.dev/)
+
 Além disto é bom ter um editor para trabalhar com o código como
-[VSCode](https://code.visualstudio.com/), [Notepad++](https://notepad-plus-plus.org/), [Helix](https://helix-editor.com/), [Neovim](https://neovim.io/) ou [Scite](https://scintilla.org/SciTE.html) .
+[VSCode](https://code.visualstudio.com/), [Kate](https://kate-editor.org/)
 
 ## Utilizando este template
 
 Clonar este repositório e executar o comando:
 
 ```bash
-
-```
-
-```powershell
 
 ```
 
@@ -79,45 +76,31 @@ python -m venv .venv --upgrade-deps
 Habilitar o ambiente virtual python
 
 ```bash
-# Linux
 source .venv\bin\activate
-# Windows
-.venv/Scripts/activate
 ```
+
 Instalar as dependências do projeto:
 
 ```bash
-# Linux
-make install
-# Windows
-.\run.cmd --install
+
 ```
 
 Instalar as dependências de desenvolvimento do projeto:
 
 ```bash
-# Linux
-make install-dev
-# Windows
-.\run.cmd --install-dev
+
 ```
 
 Instalar as dependências de linter do projeto:
 
 ```bash
-# Linux
-make install-lint
-# Windows
-.\run.cmd --install-lint
+
 ```
 
 Instalar as dependências de testes do projeto:
 
 ```bash
-# Linux
-make install-test
-# Windows
-.\run.cmd --install-test
+
 ```
 
 #### Gerar Secret Key
@@ -130,7 +113,8 @@ secrets.token_urlsafe(32)
 ```
 
 Copiar o arquivo ex.secrets.toml para .secrets.toml.  
-Este arquivo deve ser adicionado em seu arquivo .gitignore, pois não deve ser carregado no repositório, por conter informações privadas, como senhas e tokens.
+
+Este arquivo deve ser adicionado em seu arquivo .gitignore, pois não deve ser  carregado no repositório, por conter informações privadas, como senhas e tokens.
 Inserir a chave gerada no arquivo .secrets.toml
 
 ### Banco de Dados
@@ -177,8 +161,6 @@ alembic upgrade head
 
 #### Extras
 
-[Powershell](./powershell.md)
-
 Configurações do [vscode](./vscode.md)
 
 ### Tecnologias
@@ -192,10 +174,7 @@ Para realizar testes, alterar a constante env do arquivo settings.toml para "tes
 Para realizar todos os testes execute o comando:
 
 ```bash
-# Linux
-make test
-# Windows
-.\run.cmd --test
+
 ```
 
 Para ver o relatório de testes em html:
@@ -204,48 +183,40 @@ Abrir no navegador o arquivo index.html da pasta htmlcov.
 Para selecionar testes selecionados, adicionar aos testes desejados:
 
 ```text
-...
-@pytest.mark.esp
+
 ```
 
 Executar o comando:
 
 ```
-```powershell
-.\run.cmd --test-run esp
+
 ```
 
 ### Desenvolvimento
 
 Para rodar o programa:
 
-```powershell
-start
+```bash
+
 ```
 
 ### Documentacao
 
 A documentação utiliza [mkdocs](https://www.mkdocs.org/) com [material for mkdocs](https://squidfunk.github.io/mkdocs-material/), editar o arquivo [mkdocs.yml](./mkdocs.yml) para alterar as formatações e estilos.  
+
 Para atualizar a documentação:  
-Atualizar os arquivos README.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CREDITS.md, LICENSE.txt  
+
+Atualizar os arquivos README.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CREDITS.md, LICENSE.txt
+
 Rodar os comandos:
 
 ```bash
 # Para copiar os arquivos necessários:
-# Linux
 make docs-prepare
-# Windows
-.\run.cmd --docs-prepare
 # Para inserir na documentação o relatório de testes (coverage) execute
-# Linux
 make docs-coverage
-# Windows
-.\run.cmd --docs-coverage
 # Para gerar a documentacao
-# Linux
 make docs
-# Windows
-.\run.cmd --docs
 ```
 
 ### Deploy

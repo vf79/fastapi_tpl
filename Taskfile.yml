@@ -1,0 +1,67 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  GREETING: Template FastApi!
+
+tasks:
+  default:
+    desc: Print a greeting message
+    cmds:
+      - echo "{{.GREETING}}"
+    silent: true
+
+  build:
+    desc: Build the FastAPI application
+    cmds:
+      - echo "Building the FastAPI application..."
+      - ./.venv/bin/python -m pip install --upgrade build
+    silent: true
+
+  clean:
+    desc: Clean build artifacts
+    cmds:
+      - echo "Removing unnecessary files and directories..."
+      - find . -type f -name "*.pyc" -delete
+      - find . -type d -name "__pycache__" -exec rm -rf {} +
+      - find . -type d -name "*.egg-info" -exec rm -rf {} +
+      - rm -rf dist build *.egg-info site htmlcov .pytest_cache
+      - rm -rf .coverage .coverage.*
+    silent: true
+
+  docs:
+    desc: Generate documentation using Mkdocs
+    cmds:
+      - echo "Generating documentation..."
+      - ./.venv/bin/python -m mkdocs build --clean
+    silent: true
+
+  docs-clean:
+    desc: "Delete all files in the docs directory"
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - echo "Cleaning documentation directory..."
+      - if [[ -d "docs" ]]; then rm -rf docs/*; fi
+    silent: true
+
+  docs-prepare:
+    desc: Prepare documentation dependencies
+    dir: "{{.TASKFILE_DIR}}"
+    cmds:
+      - echo "Preparing documentation dependencies..."
+      - if [[ ! -d "docs" ]]; then mkdir docs; fi
+      - cp CREDITS.md docs/credits.md
+      - cp CODE_OF_CONDUCT.md docs/code_of_conduct.md
+      - cp CONTRIBUTING.md docs/contributing.md
+      - cp LICENSE.txt docs/license.txt
+      - cp mkdocs.yml docs/mkdocs.yml
+      - cp README.md docs/index.md
+    silent: true
+
+  install-docs:
+    desc: Install documentation dependencies
+    cmds:
+      - echo "Installing documentation dependencies..."
+      - ./.venv/bin/python -m pip install -e .[docs]
+    silent: true

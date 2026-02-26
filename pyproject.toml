@@ -8,14 +8,14 @@ version = "0.1.0"
 description = "Estrutura básica para projetos em python"
 authors = [{ name = "Valmir França", email = "projetos@vf79.com.br" }]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 keywords = ["api", "example", "fastapi", "sqlmodel", "template"]
 license = { file = "LICENSE.txt" }
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
     "Natural Language :: Portuguese (Brazilian)",
     "Operating System :: OS Independent",
 ]
@@ -40,7 +40,7 @@ start-app = "permissoes.main:main"
 
 [tool.black]
 line-length = 79
-target-version = ["py311"]
+target-version = ["py313"]
 extend-exclude = '''/(
     \.eggs
     | \.git
@@ -69,7 +69,7 @@ exclude = [".venv"]
 
 [tool.isort]
 profile = "black"
-py_version = 311
+py_version = 313
 
 [tool.pytest.ini_options]
 minversion = "6.0"
@@ -88,5 +88,5 @@ testpaths = ["tests"]
 where = ["src"]
 
 [project.urls]
-homepage = "https://vf79.com.br/projetos/py_project_tpl"
-repository = "https://github.com/vf79/py_project_tpl"
+homepage = "https://vf79.com.br/projetos/fastapi_tpl"
+repository = "https://git.vf79.com.br/franca/fastapi_tpl"

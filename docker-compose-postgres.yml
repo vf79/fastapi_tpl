@@ -1,19 +1,26 @@
 services:
   postgressrv:
-    image: postgres:latest
+    image: postgres
+    shm_size: 128mb
     ports:
       - "5432:5432"
     environment:
-      - "POSTGRES_USER=csgd"
-      - "POSTGRES_PASSWORD=ufpr314253"
+      - "POSTGRES_USER=devs"
+      - "POSTGRES_PASSWORD=DmVmT484526!A01"
     volumes:
-      - pgsqldb:/var/lib/postgresql/data
+      - pgsqldb:/var/lib/postgresql
     networks:
       - db-net
     restart: always
 
 volumes:
   pgsqldb:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: ./db_data
+
 
 networks:
   db-net:
