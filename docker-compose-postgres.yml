@@ -5,8 +5,8 @@ services:
     ports:
       - "5432:5432"
     environment:
-      - "POSTGRES_USER=devs"
-      - "POSTGRES_PASSWORD=DmVmT484526!A01"
+      - "POSTGRES_USER=<USER>"
+      - "POSTGRES_PASSWORD=<PASS>"
     volumes:
       - pgsqldb:/var/lib/postgresql
     networks:

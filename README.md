@@ -6,7 +6,7 @@ Modelo de estrutura inicial para projetos em fastapi
 
 ## Tabela de Conteudos
 
-- [Fastapi-tpl](#fastapi-tpl)
+- [{{Fastapi-tpl}}](#{{fastapi-tpl}})
   - [Sobre](#sobre)
   - [Tabela de Conteudos](#tabela-de-conteudos)
   - [Status do projeto](#status-do-projeto)
@@ -53,19 +53,25 @@ Além disto é bom ter um editor para trabalhar com o código como
 
 ## Utilizando este template
 
-Clonar este repositório e executar o comando:
+Clonar este repositório
 
-```bash
-
-```
-
-### Dependencias
+Renomear o nome do projeto
 
 Acessar o diretório da aplicação
 
 ```bash
 cd <Nome do projeto/aplicação>
 ```
+
+Executar o comando
+
+```bash
+task init
+```
+
+
+
+### Dependencias
 
 Instalar o Ambiente virtual python VirtualEnv
 
@@ -82,25 +88,43 @@ source .venv\bin\activate
 Instalar as dependências do projeto:
 
 ```bash
-
+task install
 ```
 
 Instalar as dependências de desenvolvimento do projeto:
 
 ```bash
-
+task install-dev
 ```
 
-Instalar as dependências de linter do projeto:
+Instalar as dependências de desenvolvimento do projeto:
 
 ```bash
+task install-dev
+```
 
+Instalar as dependências de documentacao do projeto:
+
+```bash
+task install-docs
+```
+
+Instalar as dependências de verificação/formatação do código do projeto:
+
+```bash
+task install-lint
 ```
 
 Instalar as dependências de testes do projeto:
 
 ```bash
+task install-test
+```
 
+Instalar todas as dependências de desenvolvimento e execução do projeto:
+
+```bash
+task install-all
 ```
 
 #### Gerar Secret Key

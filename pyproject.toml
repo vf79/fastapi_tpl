@@ -33,10 +33,10 @@ test = [
     "pytest-mock",
     "pytest-xdist",
 ]
-lint = ["flake8", "flake8-docstrings", "flake8-pyproject", "black", "isort"]
+lint = ["flake8", "flake8-docstrings", "flake8-pyproject", "black", "isort",]
 
 [project.scripts]
-start-app = "permissoes.main:main"
+# start-app = ""
 
 [tool.black]
 line-length = 79
@@ -65,7 +65,8 @@ omit = [
 [tool.flake8]
 max-line-length = 79
 max-complexity = 10
-exclude = [".venv"]
+count = true
+exclude = [".venv", ".vscode", "build", "dist", "docs", "migrations"]
 
 [tool.isort]
 profile = "black"
