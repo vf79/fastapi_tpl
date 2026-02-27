@@ -18,5 +18,5 @@ async def read_root():
 async def read_erro_interno():
     raise HTTPException(
         status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-        detail = "Erro no servidor, contate o administrador do serviço."
+        detail="Erro no servidor, contate o administrador do serviço.",
     )
