@@ -1,9 +1,9 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "python_project_tpl"
+name = "fastapi_tpl"
 version = "0.1.0"
 description = "Estrutura básica para projetos em python"
 authors = [{ name = "Valmir França", email = "projetos@vf79.com.br" }]
@@ -20,7 +20,16 @@ classifiers = [
     "Operating System :: OS Independent",
 ]
 
-dependencies = ["dynaconf", "fastapi", "httpx", "sqlmodel", "uvicorn"]
+dependencies = [
+    "alembic",
+    "dynaconf",
+    "fastapi",
+    "httpx",
+    "psycopg[binary]",
+    "sqlalchemy",
+    "sqlmodel",
+    "uvicorn",
+]
 
 [project.optional-dependencies]
 dev = ["ipdb", "ipython"]
@@ -36,7 +45,7 @@ test = [
 lint = ["flake8", "flake8-docstrings", "flake8-pyproject", "black", "isort",]
 
 [project.scripts]
-# start-app = ""
+start = "src.default.main:start"
 
 [tool.black]
 line-length = 79
@@ -66,7 +75,7 @@ omit = [
 max-line-length = 79
 max-complexity = 10
 count = true
-exclude = [".venv", ".vscode", "build", "dist", "docs", "migrations"]
+exclude = [".venv", ".vscode", "build", "dist", "docs", "migrations", "old"]
 
 [tool.isort]
 profile = "black"
@@ -86,7 +95,8 @@ testpaths = ["tests"]
 #]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["src*"]
 
 [project.urls]
 homepage = "https://vf79.com.br/projetos/fastapi_tpl"

@@ -4,12 +4,34 @@ name = "Fastapi Project Template"
 version = "0.1.0"
 debug = false
 
+[default.database]
+driver = "postgresql+psycopg"
+host = "localhost"
+port = 5432
+name = "fastapi_tpl"
+user = "postgres"
+password = "postgres"
+echo = false
+
 [development]
 ambiente = "desenvolvimento"
 debug = true
+
+[development.database]
+echo = true
 
 [production]
 ambiente = "producao"
 
 [testing]
 ambiente = "testes"
+
+[testing.database]
+driver = "sqlite+pysqlite"
+host = ""
+port = 0
+name = ":memory:"
+user = ""
+password = ""
+echo = false
+url = "sqlite+pysqlite:///:memory:"

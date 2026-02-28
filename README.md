@@ -1,12 +1,12 @@
-# {{Fastapi-tpl}}
+# Fastapi-tpl
 
 ## Sobre
 
-Modelo de estrutura inicial para projetos em fastapi
+Modelo de estrutura inicial para projetos em fastapi.
 
 ## Tabela de Conteudos
 
-- [{{Fastapi-tpl}}](#fastapi-tpl)
+- [Fastapi-tpl](#fastapi-tpl)
   - [Sobre](#sobre)
   - [Tabela de Conteudos](#tabela-de-conteudos)
   - [Status do projeto](#status-do-projeto)
@@ -18,12 +18,12 @@ Modelo de estrutura inicial para projetos em fastapi
     - [Banco de Dados](#banco-de-dados)
       - [Inicializar o banco de dados](#inicializar-o-banco-de-dados)
       - [Criando e aplicando Migracoes](#criando-e-aplicando-migracoes)
-      - [Extras](#extras)
+    - [Extras](#extras)
+      - [Taskfile](#taskfile)
     - [Tecnologias](#tecnologias)
     - [Testes](#testes)
     - [Desenvolvimento](#desenvolvimento)
     - [Documentacao](#documentacao)
-    - [Deploy](#deploy)
   - [Codigo de Conduta](#codigo-de-conduta)
   - [Contribuindo](#contribuindo)
   - [Autor](#autor)
@@ -39,6 +39,7 @@ Em desenvolvimento
 - [ ] Aplicação base
 - [ ] Database
 - [ ] Logging
+- [ ] Avisos
 - [ ] Tarefas
 - [ ] Autenticação
 - [ ] Permissões
@@ -68,8 +69,6 @@ Executar o comando
 ```bash
 task init
 ```
-
-
 
 ### Dependencias
 
@@ -183,9 +182,17 @@ Aplique a migração:
 alembic upgrade head
 ```
 
-#### Extras
+### Extras
 
 Configurações do [vscode](./vscode.md)
+
+#### Taskfile
+
+Listar todos os comandos disponívels via taskfile, executar o comando
+
+```bash
+task --list
+```
 
 ### Tecnologias
 
@@ -195,10 +202,16 @@ Configurações do [vscode](./vscode.md)
 
 Para realizar testes, alterar a constante env do arquivo settings.toml para "testing"
 
-Para realizar todos os testes execute o comando:
+Para realizar os testes execute o comando:
 
 ```bash
-
+# todos os testes
+task test
+# todos os testes com geração de relatório de cobertura de testes
+task test-coverage
+# tests marcados
+# Adicionar marcação no teste e executar o comando:
+task test-mark:<NOME DO MARKER>
 ```
 
 Para ver o relatório de testes em html:
@@ -207,13 +220,13 @@ Abrir no navegador o arquivo index.html da pasta htmlcov.
 Para selecionar testes selecionados, adicionar aos testes desejados:
 
 ```text
-
+@pytest.mark.<mark>
 ```
 
 Executar o comando:
 
 ```
-
+task test-mark:<mark>
 ```
 
 ### Desenvolvimento
@@ -236,14 +249,18 @@ Rodar os comandos:
 
 ```bash
 # Para copiar os arquivos necessários:
-make docs-prepare
+task docs-prepare
 # Para inserir na documentação o relatório de testes (coverage) execute
-make docs-coverage
+task docs-coverage
 # Para gerar a documentacao
-make docs
+task docs
 ```
 
-### Deploy
+Para remover todos os arquivos da pasta docs
+
+```bash
+task docs-clean
+```
 
 ## Codigo de Conduta
 

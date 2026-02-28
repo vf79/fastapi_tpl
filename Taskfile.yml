@@ -81,7 +81,8 @@ tasks:
     desc: Initialize the project
     cmds:
       - echo "Initializing the project..."
-      - if [[ ! -d ".git" ]]; then rm -rf .git; fi
+      - output=$(git remote);if [[ ! -z $output ]]; then git remote remove $output; fi
+      - if [[ -d ".git" ]]; then rm -rf .git; fi
       - git init && git add -A && git commit -m "initial commit"
     silent: true
   # 010
@@ -89,7 +90,7 @@ tasks:
     desc: Install project dependencies
     cmds:
       - echo "Installing project dependencies..."
-      - ./.venv/bin/python -m pip install .
+      - ./.venv/bin/python -m pip install -e .
     silent: true
   # 011
   install-all:
@@ -146,14 +147,14 @@ tasks:
     desc: Run tests using Pytest
     cmds:
       - echo "Running tests with Pytest..."
-      - ./.venv/bin/python -m pytest tests/ --vv -n 0 -s
+      - ./.venv/bin/python -m pytest tests/ -vv -n 0 -s
     silent: true
   # 019
   test-coverage:
     desc: Generate test coverage report
     cmds:
       - echo "Generating test coverage report..."
-      - ./.venv/bin/python -m pytest tests/ --cov=src --cov-report=html
+      - ./.venv/bin/python -m pytest tests/ -vv -s --cov=src --cov-report=html
     silent: true
   # 020
   test-coverage-clean:
