@@ -8,3 +8,4 @@ def test_core_exports_expected_symbols():
     assert "build_settings" in core.__all__
     assert "get_settings" in core.__all__
     assert "get_database_url" in core.__all__
+    assert "get_auth_config" in core.__all__

@@ -1,7 +1,12 @@
 """Testes de configuracao com Dynaconf."""
 
 from src.core import config
-from src.core.config import build_settings, get_database_url, get_settings
+from src.core.config import (
+    build_settings,
+    get_auth_config,
+    get_database_url,
+    get_settings,
+)
 
 
 def test_build_settings_uses_requested_env():
@@ -54,6 +59,24 @@ def test_get_database_url_with_dynaconf_object():
     settings = build_settings("testing")
 
     assert get_database_url(settings) == "sqlite+pysqlite:///:memory:"
+
+
+def test_get_auth_config_from_mapping():
+    """Valida leitura de auth quando bloco e mapeamento valido."""
+    fake_settings = {
+        "auth": {"providers": {"local": {"enabled": True, "mode": "local"}}}
+    }
+
+    assert get_auth_config(fake_settings) == {
+        "providers": {"local": {"enabled": True, "mode": "local"}}
+    }
+
+
+def test_get_auth_config_handles_invalid_block():
+    """Valida fallback quando bloco auth nao e mapeamento."""
+    fake_settings = {"auth": []}
+
+    assert get_auth_config(fake_settings) == {}
 
 
 def test_get_settings_uses_cache(monkeypatch):

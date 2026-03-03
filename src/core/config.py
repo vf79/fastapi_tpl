@@ -25,6 +25,17 @@ def _get_database_config(source) -> Mapping:
     return {}
 
 
+def _get_auth_config(source) -> Mapping:
+    if isinstance(source, Mapping):
+        auth = source.get("auth", {})
+    else:
+        auth = source.get("auth", default={})
+
+    if isinstance(auth, Mapping):
+        return auth
+    return {}
+
+
 def build_settings(env: str | None = None) -> Dynaconf:
     """Cria objeto de configuracao com suporte a ambientes."""
     settings = Dynaconf(
@@ -61,3 +72,9 @@ def get_database_url(settings_obj=None) -> str:
     database_name = database_config.get("name", "postgres")
 
     return f"{driver}://{user}:{password}@{host}:{port}/{database_name}"
+
+
+def get_auth_config(settings_obj=None) -> Mapping:
+    """Retorna bloco de configuracao de autenticacao."""
+    current_settings = settings_obj or get_settings()
+    return _get_auth_config(current_settings)

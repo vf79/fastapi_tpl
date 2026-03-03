@@ -39,10 +39,10 @@ Em desenvolvimento
 - [X] Aplicação base
 - [X] Database
 - [ ] Logging
-- [P] Avisos
-- [] Tarefas
+- [X] Avisos
+- [X] Tarefas
 - [ ] Estatisticas
-- [ ] Autenticação
+- [X] Autenticação
 - [ ] Permissões
 X - Completo, P - Parcial
 ### Pre-requisitos

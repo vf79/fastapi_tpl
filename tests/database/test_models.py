@@ -3,8 +3,13 @@
 from src.database.models import (
     Aviso,
     CategoriaAcessoPrivado,
+    EscopoPrivacidadeTarefa,
     EscopoGrupos,
     NivelAcesso,
+    PrioridadeTarefa,
+    Tarefa,
+    TipoTarefa,
+    VisibilidadeTarefa,
 )
 
 
@@ -42,3 +47,43 @@ def test_aviso_enums_values():
     assert CategoriaAcessoPrivado.ESPECIFICO.value == "especifico"
     assert EscopoGrupos.TODOS.value == "todos"
     assert EscopoGrupos.GRUPOS.value == "grupos"
+
+
+def test_tarefa_model_metadata():
+    """Valida mapeamento basico da tabela de tarefas."""
+    assert Tarefa.__tablename__ == "tarefas"
+
+    assert "id" in Tarefa.__table__.c
+    assert "titulo" in Tarefa.__table__.c
+    assert "descricao" in Tarefa.__table__.c
+    assert "concluida" in Tarefa.__table__.c
+    assert "tipo" in Tarefa.__table__.c
+    assert "prioridade" in Tarefa.__table__.c
+    assert "visibilidade" in Tarefa.__table__.c
+    assert "escopo_privacidade" in Tarefa.__table__.c
+    assert "criador_id" in Tarefa.__table__.c
+    assert "grupo_nome" in Tarefa.__table__.c
+    assert "criado_em" in Tarefa.__table__.c
+    assert "atualizado_em" in Tarefa.__table__.c
+
+
+def test_tarefa_model_constraints():
+    """Valida constraints de visibilidade de tarefas."""
+    constraints = {item.name for item in Tarefa.__table__.constraints}
+
+    assert "ck_tarefas_regras_visibilidade" in constraints
+    assert "ck_tarefas_grupo_privado" in constraints
+
+
+def test_tarefa_enums_values():
+    """Valida os valores dos enums de tarefa."""
+    assert TipoTarefa.PESSOAL.value == "pessoal"
+    assert TipoTarefa.EQUIPE.value == "equipe"
+    assert PrioridadeTarefa.BAIXA.value == "baixa"
+    assert PrioridadeTarefa.MEDIA.value == "media"
+    assert PrioridadeTarefa.ALTA.value == "alta"
+    assert PrioridadeTarefa.CRITICA.value == "critica"
+    assert VisibilidadeTarefa.PUBLICA.value == "publica"
+    assert VisibilidadeTarefa.PRIVADA.value == "privada"
+    assert EscopoPrivacidadeTarefa.CRIADOR.value == "criador"
+    assert EscopoPrivacidadeTarefa.GRUPO.value == "grupo"
