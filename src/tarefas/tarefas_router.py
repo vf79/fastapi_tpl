@@ -2,10 +2,13 @@
 
 from fastapi import APIRouter
 
+from src.tarefas.schemas import TarefasResponseSchema
+from src.tarefas.services import list_default_tasks
+
 router = APIRouter(prefix="/tarefas", tags=["tarefas"])
 
 
-@router.get("/")
-async def read_tarefas():
+@router.get("/", response_model=TarefasResponseSchema)
+async def read_tarefas() -> TarefasResponseSchema:
     """Retorna a lista de tarefas padrao da API."""
-    return {"tarefas": ["API no ar", "Modulo de tarefas ativo"]}
+    return list_default_tasks()

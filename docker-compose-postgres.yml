@@ -1,17 +1,22 @@
 services:
   postgressrv:
-    image: postgres
+    image: postgres:16
+    container_name: fastapi_tpl_postgres
     shm_size: 128mb
     ports:
       - "5432:5432"
     environment:
-      - "POSTGRES_USER=<USER>"
-      - "POSTGRES_PASSWORD=<PASS>"
+      - "POSTGRES_USER=${POSTGRES_USER:-postgres}"
+      - "POSTGRES_PASSWORD=${POSTGRES_PASSWORD:-postgres}"
+      - "POSTGRES_DB=${POSTGRES_DB:-fastapi_tpl_dev}"
     volumes:
       - pgsqldb:/var/lib/postgresql
-    networks:
-      - db-net
     restart: always
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-postgres}"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
 
 volumes:
   pgsqldb:
@@ -20,8 +25,3 @@ volumes:
       o: bind
       type: none
       device: ./db_data
-
-
-networks:
-  db-net:
-    external: true

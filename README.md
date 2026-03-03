@@ -36,14 +36,15 @@ Em desenvolvimento
 
 ### Recursos
 
-- [ ] Aplicação base
-- [ ] Database
+- [X] Aplicação base
+- [X] Database
 - [ ] Logging
-- [ ] Avisos
-- [ ] Tarefas
+- [P] Avisos
+- [] Tarefas
+- [ ] Estatisticas
 - [ ] Autenticação
 - [ ] Permissões
-
+X - Completo, P - Parcial
 ### Pre-requisitos
 
 Antes de começar, você vai precisar ter instalado em sua máquina as seguintes ferramentas:
@@ -144,42 +145,32 @@ Inserir a chave gerada no arquivo .secrets.toml
 
 #### Inicializar o banco de dados
 
-Inicialize o Alembic no projeto:
+Suba o Postgres:
 
-```powershell
-alembic init migrations
+```bash
+docker compose -f docker-compose-postgres.yml up -d
 ```
 
-Atualize o arquivo alembic.ini com a URL do banco de dados:
+Garanta que o banco usado no ambiente Dynaconf exista e combine com as credenciais:
 
-```text
-# alembic.ini
-sqlalchemy.url = sqlite:///./test.db
-```
-
-Atualize o arquivo env.py para usar SQLModel:
-
-```text
-...
-from sqlmodel import SQLModel
-...
-from app.models import Tasks
-target_metadata = SQLModel.metadata
-...
+```toml
+# .secrets.database.toml
+[development]
+database = {driver = "postgresql+psycopg", host = "localhost", port = 5432, name = "fastapi_tpl_dev", user = "postgres", password = "postgres", echo = true}
 ```
 
 #### Criando e aplicando Migracoes
 
 Crie uma nova migração:
 
-```powershell
-alembic revision --autogenerate -m "create tasks table"
+```bash
+./.venv/bin/alembic revision --autogenerate -m "create avisos table"
 ```
 
 Aplique a migração:
 
-```powershell
-alembic upgrade head
+```bash
+./.venv/bin/alembic upgrade head
 ```
 
 ### Extras

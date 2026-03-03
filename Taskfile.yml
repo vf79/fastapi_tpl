@@ -210,3 +210,10 @@ tasks:
       - echo "Running tests with marker:{{.MARKER}}..."
       - ./.venv/bin/python -m pytest tests/ -m "{{.MARKER}}" -vv -n 0 -s --cov=src --cov-report=html
     silent: true
+  # 027
+  test-postgres:
+    desc: Run tests using the testing_postgres Dynaconf environment
+    cmds:
+      - echo "Running tests with Postgres settings..."
+      - ENV_FOR_DYNACONF=testing_postgres ./.venv/bin/python -m pytest tests/ -vv -n 0 -s
+    silent: true

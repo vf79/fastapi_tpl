@@ -39,6 +39,16 @@ def test_get_database_url_builds_postgres_dsn():
     )
 
 
+def test_get_database_url_handles_invalid_database_block():
+    """Valida fallback quando `database` nao e um mapeamento."""
+    fake_settings = {"database": []}
+
+    assert (
+        get_database_url(fake_settings)
+        == "postgresql+psycopg://:@localhost:5432/postgres"
+    )
+
+
 def test_get_database_url_with_dynaconf_object():
     """Valida leitura de URL usando objeto Dynaconf real."""
     settings = build_settings("testing")

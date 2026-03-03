@@ -1,7 +1,5 @@
-"""Base declarativa compartilhada dos modelos SQLAlchemy."""
+"""Base declarativa compartilhada dos modelos SQLModel."""
 
-from sqlalchemy.orm import DeclarativeBase
+from sqlmodel import SQLModel
 
-
-class Base(DeclarativeBase):
-    """Classe base para todos os modelos do projeto."""
+Base = SQLModel

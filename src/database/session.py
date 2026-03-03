@@ -1,9 +1,9 @@
-"""Gerenciamento de engine e sessoes SQLAlchemy."""
+"""Gerenciamento de engine e sessoes SQLModel."""
 
 from functools import lru_cache
 
-from sqlalchemy import create_engine
-from sqlalchemy.orm import Session, sessionmaker
+from sqlalchemy.orm import sessionmaker
+from sqlmodel import Session, create_engine
 
 from src.core.config import get_database_url, get_settings
 
