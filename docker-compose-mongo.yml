@@ -5,8 +5,8 @@ services:
     ports:
       - "27017:27017"
     environment:
-      MONGO_INITDB_ROOT_USERNAME: csgd
-      MONGO_INITDB_ROOT_PASSWORD: ufpr314253
+      MONGO_INITDB_ROOT_USERNAME: <USER>
+      MONGO_INITDB_ROOT_PASSWORD: <PASS>
     volumes:
       - mongodb:/data/db
     networks:
@@ -15,6 +15,11 @@ services:
 
 volumes:
   mongodb:
+    driver: local
+    driver_opts:
+      o: bind
+      type: none
+      device: ./db_data
 
 networks:
   db-net:

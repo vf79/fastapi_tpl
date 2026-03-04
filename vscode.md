@@ -1,12 +1,18 @@
 # VSCode personal settings
+Workspace settings
 
 ## Extensions
 
 ```text
+github.copilot-chat
+ms-python.black-formatter
 ms-python.debugpy
+ms-python.isort
 ms-python.python
 ms-python.vscode-pylance
+ms-python.vscode-python-envs
 natizyskunk.sftp
+redhat.vscode-xml
 redhat.vscode-yaml
 samuelcolvin.jinjahtml
 tamasfe.even-better-toml
@@ -29,50 +35,35 @@ code --list-extensions --profile Python
 Criar na pasta .vscode o arquivo settings.json com o codigo:
 ```json
 {
-    "files.eol": "\n",
-    "terminal.integrated.shellIntegration.enabled": false,
-    "python.terminal.activateEnvironment": false,
-	"editor.rulers": [
-        { "column": 80, "color": "#27AE60" },
-        { "column": 120, "color": "#10B3C1" }
+    "editor.rulers": [
+        {
+            "column": 80,
+            "color": "#27AE60"
+        },
+        {
+            "column": 100,
+            "color": "#d38900"
+        },
+        {
+            "column": 120,
+            "color": "#10B3C1"
+        }
     ],
     "editor.minimap.enabled": false,
     "editor.renderWhitespace": "all",
-    "files.trimFinalNewlines": true,
-    "files.trimTrailingWhitespace": true,
-    "files.insertFinalNewline": true,
-    "[python]": {
-        "diffEditor.ignoreTrimWhitespace": false,
-        "editor.formatOnType": true,
-        "editor.wordBasedSuggestions": "off"
-    },
-    "[markdown]": {
-        "files.trimTrailingWhitespace": false
-    },
-    "[makefile]":{
-        "editor.autoIndent": "advanced",
-        "editor.detectIndentation": true,
-        "editor.tabSize": 4
-    },
-    "[yaml]": {
-        "files.encoding": "utf8",
-        "editor.insertSpaces": true,
-        "editor.tabSize": 2,
-        "editor.autoIndent": "keep",
-        "diffEditor.ignoreTrimWhitespace": false,
-        "editor.quickSuggestions": {
-            "other": true,
-            "comments": false,
-            "strings": true
-        },
-    },
-    "redhat.telemetry.enabled": true,
-    "files.associations": {
-        "*.html": "jinja-html"
-    },
     "emmet.includeLanguages": {
         "jinja-html": "html"
     },
+    "files.associations": {
+        "*.html": "jinja-html"
+    },
+    "files.eol": "\n",
+    "files.insertFinalNewline": true,
+    "files.trimFinalNewlines": true,
+    "files.trimTrailingWhitespace": true,
+    "python.terminal.activateEnvironment": false,
+    "redhat.telemetry.enabled": true,
+    "terminal.integrated.shellIntegration.enabled": false,
     "yaml.schemas": {
         "https://squidfunk.github.io/mkdocs-material/schema.json": "mkdocs.yml"
     },
@@ -83,9 +74,33 @@ Criar na pasta .vscode o arquivo settings.json com o codigo:
         "tag:yaml.org,2002:python/name:material.extensions.emoji.to_svg",
         "tag:yaml.org,2002:python/name:material.extensions.emoji.twemoji",
         "tag:yaml.org,2002:python/name:pymdownx.superfences.fence_code_format"
-    ]
+    ],
+    "[markdown]": {
+        "files.trimTrailingWhitespace": false
+    },
+    "[makefile]": {
+        "editor.autoIndent": "advanced",
+        "editor.detectIndentation": true,
+        "editor.tabSize": 4
+    },
+    "[python]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.formatOnType": true,
+        "editor.wordBasedSuggestions": "off"
+    },
+    "[yaml]": {
+        "diffEditor.ignoreTrimWhitespace": false,
+        "editor.insertSpaces": true,
+        "editor.tabSize": 2,
+        "editor.autoIndent": "keep",
+        "editor.quickSuggestions": {
+            "other": true,
+            "comments": false,
+            "strings": true
+        },
+        "files.encoding": "utf8",
+    },
 }
-
 
 ```
 # Config SFTP extension

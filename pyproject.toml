@@ -1,26 +1,36 @@
 [build-system]
-requires = ["setuptools>=61.0", "wheel"]
+requires = ["setuptools >= 77.0.3"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "python_project_tpl"
+name = "fastapi_tpl"
 version = "0.1.0"
 description = "Estrutura básica para projetos em python"
 authors = [{ name = "Valmir França", email = "projetos@vf79.com.br" }]
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.13"
 keywords = ["api", "example", "fastapi", "sqlmodel", "template"]
 license = { file = "LICENSE.txt" }
 classifiers = [
     "Development Status :: 2 - Pre-Alpha",
     "License :: OSI Approved :: MIT License",
     "Programming Language :: Python",
-    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.13",
     "Natural Language :: Portuguese (Brazilian)",
     "Operating System :: OS Independent",
 ]
 
-dependencies = ["dynaconf", "fastapi", "httpx", "sqlmodel", "uvicorn"]
+dependencies = [
+    "alembic",
+    "dynaconf",
+    "fastapi",
+    "httpx",
+    "ldap3",
+    "psycopg[binary]",
+    "sqlalchemy",
+    "sqlmodel",
+    "uvicorn",
+]
 
 [project.optional-dependencies]
 dev = ["ipdb", "ipython"]
@@ -33,14 +43,14 @@ test = [
     "pytest-mock",
     "pytest-xdist",
 ]
-lint = ["flake8", "flake8-docstrings", "flake8-pyproject", "black", "isort"]
+lint = ["flake8", "flake8-docstrings", "flake8-pyproject", "black", "isort",]
 
 [project.scripts]
-start-app = "permissoes.main:main"
+start = "src.default.main:start"
 
 [tool.black]
 line-length = 79
-target-version = ["py311"]
+target-version = ["py313"]
 extend-exclude = '''/(
     \.eggs
     | \.git
@@ -65,11 +75,12 @@ omit = [
 [tool.flake8]
 max-line-length = 79
 max-complexity = 10
-exclude = [".venv"]
+count = true
+exclude = [".venv", ".vscode", "build", "dist", "docs", "migrations", "old"]
 
 [tool.isort]
 profile = "black"
-py_version = 311
+py_version = 313
 
 [tool.pytest.ini_options]
 minversion = "6.0"
@@ -85,8 +96,9 @@ testpaths = ["tests"]
 #]
 
 [tool.setuptools.packages.find]
-where = ["src"]
+where = ["."]
+include = ["src*"]
 
 [project.urls]
-homepage = "https://vf79.com.br/projetos/py_project_tpl"
-repository = "https://github.com/vf79/py_project_tpl"
+homepage = "https://vf79.com.br/projetos/fastapi_tpl"
+repository = "https://git.vf79.com.br/franca/fastapi_tpl"

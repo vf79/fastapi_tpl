@@ -2,7 +2,7 @@
 
 ## Sobre
 
-Modelo de estrutura inicial para projetos em fastapi
+Modelo de estrutura inicial para projetos em fastapi.
 
 ## Tabela de Conteudos
 
@@ -18,12 +18,12 @@ Modelo de estrutura inicial para projetos em fastapi
     - [Banco de Dados](#banco-de-dados)
       - [Inicializar o banco de dados](#inicializar-o-banco-de-dados)
       - [Criando e aplicando Migracoes](#criando-e-aplicando-migracoes)
-      - [Extras](#extras)
+    - [Extras](#extras)
+      - [Taskfile](#taskfile)
     - [Tecnologias](#tecnologias)
     - [Testes](#testes)
     - [Desenvolvimento](#desenvolvimento)
     - [Documentacao](#documentacao)
-    - [Deploy](#deploy)
   - [Codigo de Conduta](#codigo-de-conduta)
   - [Contribuindo](#contribuindo)
   - [Autor](#autor)
@@ -36,39 +36,42 @@ Em desenvolvimento
 
 ### Recursos
 
-- [ ] Aplicação base
-- [ ] Database
+- [X] Aplicação base
+- [X] Database
 - [ ] Logging
-- [ ] Tarefas
-- [ ] Autenticação
+- [X] Avisos
+- [X] Tarefas
+- [ ] Estatisticas
+- [X] Autenticação
 - [ ] Permissões
-
+X - Completo, P - Parcial
 ### Pre-requisitos
 
 Antes de começar, você vai precisar ter instalado em sua máquina as seguintes ferramentas:
-[Git](https://git-scm.com), [Python](https://python.org).  
+[Git](https://git-scm.com), [Python](https://python.org), [Taskfile](https://taskfile.dev/)
+
 Além disto é bom ter um editor para trabalhar com o código como
-[VSCode](https://code.visualstudio.com/), [Notepad++](https://notepad-plus-plus.org/), [Helix](https://helix-editor.com/), [Neovim](https://neovim.io/) ou [Scite](https://scintilla.org/SciTE.html) .
+[VSCode](https://code.visualstudio.com/), [Kate](https://kate-editor.org/)
 
 ## Utilizando este template
 
-Clonar este repositório e executar o comando:
+Clonar este repositório
 
-```bash
-
-```
-
-```powershell
-
-```
-
-### Dependencias
+Renomear o nome do projeto
 
 Acessar o diretório da aplicação
 
 ```bash
 cd <Nome do projeto/aplicação>
 ```
+
+Executar o comando
+
+```bash
+task init
+```
+
+### Dependencias
 
 Instalar o Ambiente virtual python VirtualEnv
 
@@ -79,45 +82,49 @@ python -m venv .venv --upgrade-deps
 Habilitar o ambiente virtual python
 
 ```bash
-# Linux
 source .venv\bin\activate
-# Windows
-.venv/Scripts/activate
 ```
+
 Instalar as dependências do projeto:
 
 ```bash
-# Linux
-make install
-# Windows
-.\run.cmd --install
+task install
 ```
 
 Instalar as dependências de desenvolvimento do projeto:
 
 ```bash
-# Linux
-make install-dev
-# Windows
-.\run.cmd --install-dev
+task install-dev
 ```
 
-Instalar as dependências de linter do projeto:
+Instalar as dependências de desenvolvimento do projeto:
 
 ```bash
-# Linux
-make install-lint
-# Windows
-.\run.cmd --install-lint
+task install-dev
+```
+
+Instalar as dependências de documentacao do projeto:
+
+```bash
+task install-docs
+```
+
+Instalar as dependências de verificação/formatação do código do projeto:
+
+```bash
+task install-lint
 ```
 
 Instalar as dependências de testes do projeto:
 
 ```bash
-# Linux
-make install-test
-# Windows
-.\run.cmd --install-test
+task install-test
+```
+
+Instalar todas as dependências de desenvolvimento e execução do projeto:
+
+```bash
+task install-all
 ```
 
 #### Gerar Secret Key
@@ -130,56 +137,53 @@ secrets.token_urlsafe(32)
 ```
 
 Copiar o arquivo ex.secrets.toml para .secrets.toml.  
-Este arquivo deve ser adicionado em seu arquivo .gitignore, pois não deve ser carregado no repositório, por conter informações privadas, como senhas e tokens.
+
+Este arquivo deve ser adicionado em seu arquivo .gitignore, pois não deve ser  carregado no repositório, por conter informações privadas, como senhas e tokens.
 Inserir a chave gerada no arquivo .secrets.toml
 
 ### Banco de Dados
 
 #### Inicializar o banco de dados
 
-Inicialize o Alembic no projeto:
+Suba o Postgres:
 
-```powershell
-alembic init migrations
+```bash
+docker compose -f docker-compose-postgres.yml up -d
 ```
 
-Atualize o arquivo alembic.ini com a URL do banco de dados:
+Garanta que o banco usado no ambiente Dynaconf exista e combine com as credenciais:
 
-```text
-# alembic.ini
-sqlalchemy.url = sqlite:///./test.db
-```
-
-Atualize o arquivo env.py para usar SQLModel:
-
-```text
-...
-from sqlmodel import SQLModel
-...
-from app.models import Tasks
-target_metadata = SQLModel.metadata
-...
+```toml
+# .secrets.database.toml
+[development]
+database = {driver = "postgresql+psycopg", host = "localhost", port = 5432, name = "fastapi_tpl_dev", user = "postgres", password = "postgres", echo = true}
 ```
 
 #### Criando e aplicando Migracoes
 
 Crie uma nova migração:
 
-```powershell
-alembic revision --autogenerate -m "create tasks table"
+```bash
+./.venv/bin/alembic revision --autogenerate -m "create avisos table"
 ```
 
 Aplique a migração:
 
-```powershell
-alembic upgrade head
+```bash
+./.venv/bin/alembic upgrade head
 ```
 
-#### Extras
-
-[Powershell](./powershell.md)
+### Extras
 
 Configurações do [vscode](./vscode.md)
+
+#### Taskfile
+
+Listar todos os comandos disponívels via taskfile, executar o comando
+
+```bash
+task --list
+```
 
 ### Tecnologias
 
@@ -189,13 +193,16 @@ Configurações do [vscode](./vscode.md)
 
 Para realizar testes, alterar a constante env do arquivo settings.toml para "testing"
 
-Para realizar todos os testes execute o comando:
+Para realizar os testes execute o comando:
 
 ```bash
-# Linux
-make test
-# Windows
-.\run.cmd --test
+# todos os testes
+task test
+# todos os testes com geração de relatório de cobertura de testes
+task test-coverage
+# tests marcados
+# Adicionar marcação no teste e executar o comando:
+task test-mark:<NOME DO MARKER>
 ```
 
 Para ver o relatório de testes em html:
@@ -204,51 +211,55 @@ Abrir no navegador o arquivo index.html da pasta htmlcov.
 Para selecionar testes selecionados, adicionar aos testes desejados:
 
 ```text
-...
-@pytest.mark.esp
+@pytest.mark.<mark>
 ```
 
 Executar o comando:
 
 ```
-```powershell
-.\run.cmd --test-run esp
+task test-mark:<mark>
 ```
 
 ### Desenvolvimento
 
 Para rodar o programa:
 
-```powershell
+```bash
+task start
+```
+
+Se quiser usar o comando `start` definido no `pyproject.toml`, instale primeiro o projeto no ambiente virtual e ative o venv:
+
+```bash
+source .venv/bin/activate
+./.venv/bin/python -m pip install -e .
 start
 ```
 
 ### Documentacao
 
 A documentação utiliza [mkdocs](https://www.mkdocs.org/) com [material for mkdocs](https://squidfunk.github.io/mkdocs-material/), editar o arquivo [mkdocs.yml](./mkdocs.yml) para alterar as formatações e estilos.  
+
 Para atualizar a documentação:  
-Atualizar os arquivos README.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CREDITS.md, LICENSE.txt  
+
+Atualizar os arquivos README.md, CODE_OF_CONDUCT.md, CONTRIBUTING.md, CREDITS.md, LICENSE.txt
+
 Rodar os comandos:
 
 ```bash
 # Para copiar os arquivos necessários:
-# Linux
-make docs-prepare
-# Windows
-.\run.cmd --docs-prepare
+task docs-prepare
 # Para inserir na documentação o relatório de testes (coverage) execute
-# Linux
-make docs-coverage
-# Windows
-.\run.cmd --docs-coverage
+task docs-coverage
 # Para gerar a documentacao
-# Linux
-make docs
-# Windows
-.\run.cmd --docs
+task docs
 ```
 
-### Deploy
+Para remover todos os arquivos da pasta docs
+
+```bash
+task docs-clean
+```
 
 ## Codigo de Conduta
 

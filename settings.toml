@@ -3,6 +3,7 @@ env = "development"
 name = "Fastapi Project Template"
 version = "0.1.0"
 debug = false
+auth = { providers = { local = { enabled = false, mode = "local" }, gmail = { enabled = false, mode = "oauth2" }, yahoo = { enabled = false, mode = "oauth2" }, microsoft = { enabled = false, mode = "oauth2" }, keycloak = { enabled = false, mode = "openid_connect" }, ldap = { enabled = true, mode = "ldap" } } }
 
 [development]
 ambiente = "desenvolvimento"
@@ -13,3 +14,6 @@ ambiente = "producao"
 
 [testing]
 ambiente = "testes"
+
+[testing_postgres]
+ambiente = "testes_postgres"

@@ -1,0 +1,226 @@
+# yaml-language-server: $schema=https://taskfile.dev/schema.json
+
+version: "3"
+
+vars:
+  INITMSG: "Digite task --list para listar as tarefas disponíveis"
+
+tasks:
+  # 001
+  default:
+    desc: Print a help message
+    cmds:
+      - echo "Template FastAPI!"
+      - echo "{{.INITMSG}}"
+    silent: true
+  # 002
+  build:
+    desc: Build the FastAPI application
+    cmds:
+      - echo "Building the FastAPI application..."
+      - ./.venv/bin/python -m pip install --upgrade build
+    silent: true
+  # 003
+  clean:
+    desc: Delete unnecessary files and directories
+    cmds:
+      - echo "Removing unnecessary files and directories..."
+      - find . -type f -name "*.pyc" -delete
+      - find . -type d -name "__pycache__" -exec rm -rf {} +
+      - find . -type d -name "*.egg-info" -exec rm -rf {} +
+      - rm -rf dist build *.egg-info site htmlcov .pytest_cache
+      - rm -rf .coverage .coverage.*
+    silent: true
+  # 004
+  docs:
+    desc: Generate documentation using Mkdocs
+    cmds:
+      - echo "Generating documentation..."
+      - ./.venv/bin/python -m mkdocs build --clean
+    silent: true
+  # 005
+  docs-clean:
+    desc: "Delete all files in the docs directory"
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - echo "Cleaning documentation directory..."
+      - if [[ -d "docs" ]]; then rm -rf docs/*; fi
+    silent: true
+  # 006
+  docs-coverage:
+    desc: Generate documentation coverage report
+    cmds:
+      - echo "Copying test coverage report to documentation directory..."
+      - cp -r htmlcov docs/htmlcov
+    silent: true
+  # 007
+  docs-prepare:
+    desc: Prepare documentation dependencies
+    dir: "{{.TASKFILE_DIR}}"
+    cmds:
+      - echo "Preparing documentation dependencies..."
+      - if [[ ! -d "docs" ]]; then mkdir docs; fi
+      - cp CREDITS.md docs/credits.md
+      - cp CODE_OF_CONDUCT.md docs/code_of_conduct.md
+      - cp CONTRIBUTING.md docs/contributing.md
+      - cp LICENSE.txt docs/license.txt
+      - cp mkdocs.yml docs/mkdocs.yml
+      - cp README.md docs/index.md
+      - cp vscode.md docs/vscode.md
+    silent: true
+  # 008
+  format:
+    desc: Format code using Isort and Black
+    cmds:
+      - echo "Formatting code with Black..."
+      - ./.venv/bin/python -m isort .
+      - ./.venv/bin/python -m black -l 79 .
+    silent: true
+  # 009
+  init:
+    desc: Initialize the project
+    cmds:
+      - echo "Initializing the project..."
+      - output=$(git remote);if [[ ! -z $output ]]; then git remote remove $output; fi
+      - if [[ -d ".git" ]]; then rm -rf .git; fi
+      - git init && git add -A && git commit -m "initial commit"
+    silent: true
+  # 010
+  install:
+    desc: Install project dependencies
+    cmds:
+      - echo "Installing project dependencies..."
+      - ./.venv/bin/python -m pip install -e .
+    silent: true
+  # 011
+  install-all:
+    desc: Install all dependencies
+    cmds:
+      - echo "Installing all dependencies..."
+      - ./.venv/bin/python -m pip install -e .[dev,docs,lint,test]
+    silent: true
+  # 012
+  install-dev:
+    desc: Install development dependencies
+    cmds:
+      - echo "Installing development dependencies..."
+      - ./.venv/bin/python -m pip install -e .[dev]
+    silent: true
+  # 013
+  install-docs:
+    desc: Install documentation dependencies
+    cmds:
+      - echo "Installing documentation dependencies..."
+      - ./.venv/bin/python -m pip install -e .[docs]
+    silent: true
+  # 014
+  install-lint:
+    desc: Install linting dependencies
+    cmds:
+      - echo "Installing linting dependencies..."
+      - ./.venv/bin/python -m pip install -e .[lint]
+    silent: true
+  # 015
+  install-test:
+    desc: Install testing dependencies
+    cmds:
+      - echo "Installing testing dependencies..."
+      - ./.venv/bin/python -m pip install -e .[test]
+    silent: true
+  # 016
+  linter:
+    desc: Lint code using Flake8
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - echo "Linting code with Flake8"
+      - ./.venv/bin/python -m flake8 .
+    silent: true
+  # 017
+  remove-all:
+    desc: Remove all dependencies
+    cmds:
+      - echo "Removing all dependencies..."
+      - ./.venv/bin/python -m pip uninstall -y -r <(pip freeze)
+    silent: true
+  # 018
+  test:
+    desc: Run tests using Pytest
+    cmds:
+      - echo "Running tests with Pytest..."
+      - ./.venv/bin/python -m pytest tests/ -vv -n 0 -s
+    silent: true
+  # 019
+  test-coverage:
+    desc: Generate test coverage report
+    cmds:
+      - echo "Generating test coverage report..."
+      - ./.venv/bin/python -m pytest tests/ -vv -s --cov=src --cov-report=html
+    silent: true
+  # 020
+  test-coverage-clean:
+    desc: "Delete all files in the htmlcov directory"
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - echo "Cleaning test coverage directory..."
+      - if [[ -d "htmlcov" ]]; then rm -rf htmlcov/*; fi
+    silent: true
+  # 021
+  test-coverage-xml:
+    desc: Generate test coverage XML report
+    cmds:
+      - echo "Generating test coverage XML report..."
+      - ./.venv/bin/python -m pytest tests/ --cov=src --cov-report=xml
+    silent: true
+  # 022
+  test-coverage-xml-clean:
+    desc: "Delete all files in the coverage.xml file"
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - echo "Cleaning test coverage XML file..."
+      - if [[ -f "coverage.xml" ]]; then rm -rf coverage.xml; fi
+    silent: true
+  # 023
+  test-debug:
+    desc: Run tests in debug mode
+    cmds:
+      - echo "Running tests in debug mode..."
+      - ./.venv/bin/python -m pytest tests/ -vv --pdb --pdbcls=IPython.terminal.debugger:Pdb -s;
+    silent: true
+  # 024
+  test-failed:
+    desc: Rerun only failed tests
+    cmds:
+      - echo "Rerunning only failed tests..."
+      - ./.venv/bin/python -m pytest --last-failed -vv -n 0 -s
+    silent: true
+  # 025
+  test-failed-clean:
+    desc: "Delete all files in the .pytest_cache directory"
+    dir: "{{.USER_WORKING_DIR}}"
+    cmds:
+      - echo "Cleaning failed tests cache..."
+      - if [[ -d ".pytest_cache" ]]; then rm -rf .pytest_cache/*; fi
+    silent: true
+  # 026
+  test-mark:*:
+    desc: Run tests with a specific marker
+    vars:
+      MARKER: "{{index .MATCH 0}}"
+    cmds:
+      - echo "Running tests with marker:{{.MARKER}}..."
+      - ./.venv/bin/python -m pytest tests/ -m "{{.MARKER}}" -vv -n 0 -s --cov=src --cov-report=html
+    silent: true
+  # 027
+  test-postgres:
+    desc: Run tests using the testing_postgres Dynaconf environment
+    cmds:
+      - echo "Running tests with Postgres settings..."
+      - ENV_FOR_DYNACONF=testing_postgres ./.venv/bin/python -m pytest tests/ -vv -n 0 -s
+    silent: true
+  # 028
+  start:
+    desc: Start FastAPI development server
+    cmds:
+      - echo "Starting FastAPI development server..."
+      - ./.venv/bin/python -m uvicorn src.default.main:app --host 0.0.0.0 --port 8000 --reload
+    silent: true

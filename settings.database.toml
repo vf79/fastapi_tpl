@@ -1,0 +1,14 @@
+[default]
+database = {driver = "postgresql+psycopg", host = "localhost", port = 5432, name = "fastapi_tpl", echo = false}
+
+[development]
+database = {name = "fastapi_tpl_dev", echo = true}
+
+[production]
+database = {host = "db", name = "fastapi_tpl", echo = false}
+
+[testing]
+database = {driver = "sqlite+pysqlite", url = "sqlite+pysqlite:///:memory:", echo = false}
+
+[testing_postgres]
+database = {driver = "postgresql+psycopg", host = "localhost", port = 5432, name = "fastapi_tpl_test", echo = false}

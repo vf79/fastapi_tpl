@@ -198,3 +198,6 @@ $RECYCLE.BIN/
 
 # Secrets not push to repository
 **/.secrets.*
+
+# Temporario
+**/old/**
