@@ -225,7 +225,15 @@ task test-mark:<mark>
 Para rodar o programa:
 
 ```bash
+task start
+```
 
+Se quiser usar o comando `start` definido no `pyproject.toml`, instale primeiro o projeto no ambiente virtual e ative o venv:
+
+```bash
+source .venv/bin/activate
+./.venv/bin/python -m pip install -e .
+start
 ```
 
 ### Documentacao

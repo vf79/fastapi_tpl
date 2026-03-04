@@ -1,6 +1,7 @@
 """Testes do modulo de auth."""
 
 from fastapi import APIRouter
+from fastapi import HTTPException
 
 from src.auth import router as auth_router
 
@@ -125,9 +126,15 @@ async def test_ldap_login_success(async_client, monkeypatch):
                 "ldap": {
                     "enabled": True,
                     "mode": "ldap",
+                    "ldap_uri": "ldap://ldap.exemplo.local:389",
+                    "base_dn": "ou=people,dc=example,dc=org",
                 }
             }
         },
+    )
+    monkeypatch.setattr(
+        "src.auth.services.auth_service._ldap_authenticate",
+        lambda *_args, **_kwargs: None,
     )
 
     response = await async_client.post(
@@ -142,6 +149,43 @@ async def test_ldap_login_success(async_client, monkeypatch):
     assert response.status_code == 200
     assert response.json()["provider"] == "ldap"
     assert response.json()["authenticated"] is True
+
+
+async def test_ldap_login_invalid_credentials(async_client, monkeypatch):
+    """Valida retorno 401 quando credenciais LDAP sao invalidas."""
+    monkeypatch.setattr(
+        "src.auth.services.auth_service.get_auth_config",
+        lambda: {
+            "providers": {
+                "ldap": {
+                    "enabled": True,
+                    "mode": "ldap",
+                    "ldap_uri": "ldap://ldap.exemplo.local:389",
+                    "base_dn": "ou=people,dc=example,dc=org",
+                }
+            }
+        },
+    )
+
+    def fake_ldap_authenticate(*_args, **_kwargs):
+        raise HTTPException(status_code=401, detail="Credenciais invalidas.")
+
+    monkeypatch.setattr(
+        "src.auth.services.auth_service._ldap_authenticate",
+        fake_ldap_authenticate,
+    )
+
+    response = await async_client.post(
+        "/auth/login",
+        json={
+            "provider": "ldap",
+            "username": "user-ldap",
+            "password": "senha-invalida",
+        },
+    )
+
+    assert response.status_code == 401
+    assert response.json() == {"detail": "Credenciais invalidas."}
 
 
 async def test_provider_disabled(async_client, monkeypatch):

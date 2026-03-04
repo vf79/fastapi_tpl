@@ -25,6 +25,7 @@ dependencies = [
     "dynaconf",
     "fastapi",
     "httpx",
+    "ldap3",
     "psycopg[binary]",
     "sqlalchemy",
     "sqlmodel",

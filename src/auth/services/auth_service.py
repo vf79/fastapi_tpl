@@ -139,7 +139,7 @@ def login_with_provider(payload: AuthLoginRequestSchema) -> AuthLoginResponseSch
         return _authenticate_local(payload, provider_config)
 
     if provider_config.mode == AuthMode.LDAP:
-        return _authenticate_ldap(payload)
+        return _authenticate_ldap(payload, provider_config)
 
     return _authenticate_oauth(payload, provider_config.provider)
 
@@ -169,12 +169,16 @@ def _authenticate_local(
     )
 
 
-def _authenticate_ldap(payload: AuthLoginRequestSchema) -> AuthLoginResponseSchema:
+def _authenticate_ldap(
+    payload: AuthLoginRequestSchema, provider_config: AuthProviderConfigSchema
+) -> AuthLoginResponseSchema:
     if not payload.username or not payload.password:
         raise HTTPException(
             status_code=status.HTTP_422_UNPROCESSABLE_ENTITY,
             detail="Username e password sao obrigatorios para login LDAP.",
         )
+
+    _ldap_authenticate(provider_config, payload.username, payload.password)
 
     token = f"ldap-token-{payload.username}"
     return AuthLoginResponseSchema(
@@ -183,6 +187,94 @@ def _authenticate_ldap(payload: AuthLoginRequestSchema) -> AuthLoginResponseSche
         access_token=token,
         detail="Autenticacao LDAP concluida.",
     )
+
+
+def _ldap_authenticate(
+    provider_config: AuthProviderConfigSchema, username: str, password: str
+) -> None:
+    ldap_uri = provider_config.ldap_uri
+    base_dn = provider_config.base_dn
+    if not ldap_uri or not base_dn:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Configuracao LDAP incompleta.",
+        )
+
+    try:
+        from ldap3 import Connection, Server
+        from ldap3.core.exceptions import LDAPBindError
+        from ldap3.core.exceptions import LDAPException
+        from ldap3.core.exceptions import LDAPSocketOpenError
+        from ldap3.utils.conv import escape_filter_chars
+    except ImportError as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Dependencia ldap3 nao instalada no fastapi_tpl.",
+        ) from error
+
+    server = Server(host=ldap_uri)
+    user_dn = f"uid={username},{base_dn}"
+
+    bind_dn = provider_config.bind_dn
+    bind_password = provider_config.bind_password
+    if bind_dn and bind_password:
+        try:
+            with Connection(
+                server,
+                user=bind_dn,
+                password=bind_password,
+                auto_bind=True,
+            ) as service_conn:
+                service_conn.search(
+                    search_base=base_dn,
+                    search_filter=f"(uid={escape_filter_chars(username)})",
+                    attributes=["dn"],
+                )
+                if not service_conn.entries:
+                    raise HTTPException(
+                        status_code=status.HTTP_401_UNAUTHORIZED,
+                        detail="Credenciais invalidas.",
+                    )
+                user_dn = str(service_conn.entries[0].entry_dn)
+        except LDAPBindError as error:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Falha ao autenticar bind tecnico do LDAP.",
+            ) from error
+        except LDAPSocketOpenError as error:
+            raise HTTPException(
+                status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+                detail="Nao foi possivel conectar ao servidor LDAP.",
+            ) from error
+        except LDAPException as error:
+            raise HTTPException(
+                status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+                detail="Falha ao consultar usuario no LDAP.",
+            ) from error
+
+    try:
+        with Connection(
+            server,
+            user=user_dn,
+            password=password,
+            auto_bind=True,
+        ):
+            return
+    except LDAPBindError as error:
+        raise HTTPException(
+            status_code=status.HTTP_401_UNAUTHORIZED,
+            detail="Credenciais invalidas.",
+        ) from error
+    except LDAPSocketOpenError as error:
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Nao foi possivel conectar ao servidor LDAP.",
+        ) from error
+    except LDAPException as error:
+        raise HTTPException(
+            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
+            detail="Erro inesperado na autenticacao LDAP.",
+        ) from error
 
 
 def _authenticate_oauth(
