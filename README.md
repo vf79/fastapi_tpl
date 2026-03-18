@@ -141,6 +141,16 @@ Copiar o arquivo ex.secrets.toml para .secrets.toml.
 Este arquivo deve ser adicionado em seu arquivo .gitignore, pois não deve ser  carregado no repositório, por conter informações privadas, como senhas e tokens.
 Inserir a chave gerada no arquivo .secrets.toml
 
+### Verificação de segredos (antes de commitar)
+
+1. Instale pre-commit: `pip install pre-commit`
+2. Ative o hook: `pre-commit install`
+3. Execute manualmente: `pre-commit run --all-files`
+4. Verifique com script: `./scripts/check-secrets.sh`
+5. Use o task helper: `task check-secrets`
+
+> Importante: não comite `.secrets.toml` ou `.secrets.database.toml`.
+
 ### Banco de Dados
 
 #### Inicializar o banco de dados

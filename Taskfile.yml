@@ -224,3 +224,9 @@ tasks:
       - echo "Starting FastAPI development server..."
       - ./.venv/bin/python -m uvicorn src.default.main:app --host 0.0.0.0 --port 8000 --reload
     silent: true
+  # 029
+  check-secrets:
+    desc: Verifica segredos em arquivos e hooks pre-commit
+    cmds:
+      - ./scripts/check-secrets.sh
+    silent: true
